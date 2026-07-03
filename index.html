@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Management System</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+.container{
+    max-width:800px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+h1{
+    text-align:center;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    box-sizing:border-box;
+}
+button{
+    padding:10px 15px;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+    margin:5px;
+}
+.add{
+    background:green;
+    color:white;
+}
+.edit{
+    background:orange;
+    color:white;
+}
+.delete{
+    background:red;
+    color:white;
+}
+.event{
+    border:1px solid #ddd;
+    margin-top:10px;
+    padding:15px;
+    border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Event Management System</h1>
+
+<input type="text" id="name" placeholder="Event Name">
+
+<input type="date" id="date">
+
+<input type="text" id="location" placeholder="Location">
+
+<button class="add" onclick="addEvent()">Add Event</button>
+
+<input type="text" id="search" placeholder="Search Event" onkeyup="displayEvents()">
+
+<div id="events"></div>
+
+</div>
+
+<script>
+
+let events = [];
+let editIndex = -1;
+
+function addEvent(){
+
+const name = document.getElementById("name").value;
+const date = document.getElementById("date").value;
+const location = document.getElementById("location").value;
+
+if(name==="" || date==="" || location===""){
+alert("Please fill all fields");
+return;
+}
+
+if(editIndex==-1){
+
+events.push({
+name,
+date,
+location
+});
+
+}else{
+
+events[editIndex]={
+name,
+date,
+location
+};
+
+editIndex=-1;
+
+}
+
+clearFields();
+displayEvents();
+
+}
+
+function displayEvents(){
+
+const search=document.getElementById("search").value.toLowerCase();
+
+let output="";
+
+events
+.filter(event=>event.name.toLowerCase().includes(search))
+.forEach((event,index)=>{
+
+output+=`
+<div class="event">
+
+<h3>${event.name}</h3>
+
+<p><b>Date:</b> ${event.date}</p>
+
+<p><b>Location:</b> ${event.location}</p>
+
+<button class="edit" onclick="editEvent(${index})">Edit</button>
+
+<button class="delete" onclick="deleteEvent(${index})">Delete</button>
+
+</div>
+`;
+
+});
+
+document.getElementById("events").innerHTML=output;
+
+}
+
+function editEvent(index){
+
+document.getElementById("name").value=events[index].name;
+document.getElementById("date").value=events[index].date;
+document.getElementById("location").value=events[index].location;
+
+editIndex=index;
+
+}
+
+function deleteEvent(index){
+
+if(confirm("Delete this event?")){
+
+events.splice(index,1);
+
+displayEvents();
+
+}
+
+}
+
+function clearFields(){
+
+document.getElementById("name").value="";
+document.getElementById("date").value="";
+document.getElementById("location").value="";
+
+}
+
+</script>
+
+</body>
+</html>
